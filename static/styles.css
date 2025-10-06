@@ -1,0 +1,4 @@
+body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+.card { border-radius: 12px; }
+.navbar-brand { font-weight: 700; letter-spacing: 0.4px; }
+.table th, .table td { vertical-align: middle; }

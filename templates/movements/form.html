@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>{{ 'Edit Movement' if movement else 'Add Movement' }}</h2>
+<div class="card p-3">
+  <form method="post">
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Movement ID</label>
+        <input class="form-control" name="movement_id" value="{{ movement['movement_id'] if movement else '' }}" {{ 'readonly' if movement else '' }} required>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Product</label>
+        <select name="product_id" class="form-select" required>
+          {% for p in products %}
+          <option value="{{ p['product_id'] }}" {% if movement and p['product_id']==movement['product_id'] %}selected{% endif %}>{{ p['name'] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Qty</label>
+        <input type="number" min="1" class="form-control" name="qty" value="{{ movement['qty'] if movement else 1 }}" required>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label">From (leave blank if incoming)</label>
+        <select name="from_location" class="form-select">
+          <option value="">-- none --</option>
+          {% for l in locations %}
+          <option value="{{ l['location_id'] }}" {% if movement and l['location_id']==movement['from_location'] %}selected{% endif %}>{{ l['name'] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label">To (leave blank if outgoing)</label>
+        <select name="to_location" class="form-select">
+          <option value="">-- none --</option>
+          {% for l in locations %}
+          <option value="{{ l['location_id'] }}" {% if movement and l['location_id']==movement['to_location'] %}selected{% endif %}>{{ l['name'] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary">Save</button>
+    <a class="btn btn-link" href="{{ url_for('movements') }}">Cancel</a>
+  </form>
+</div>
+{% endblock %}
